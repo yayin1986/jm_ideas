@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block titulo %}Compra Exitosa{% endblock %}
+{% block contenido %}
+    <h1>¡Gracias por tu compra!</h1>
+    <p>Tu pedido #{{ pedido.id }} ha sido registrado con éxito y será procesado a la brevedad.</p>
+    <a href="{% url 'lista_productos' %}">Volver a la página principal</a>
+{% endblock %}

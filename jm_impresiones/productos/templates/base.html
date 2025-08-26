@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JM Impresiones - {% block titulo %}{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'productos/css/estilos.css' %}">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <a href="{% url 'home' %}" class="logo-link">
+                <img src="{% static 'productos/logo.jpeg' %}" alt="Logo de JM Impresiones" class="logo">
+            </a>
+            <nav class="main-nav">
+                <a href="{% url 'home' %}">Inicio</a>
+                <a href="{% url 'lista_productos' %}">Productos</a>
+                <a href="{% url 'contacto' %}">Contacto</a>
+            </nav>
+            <div class="header-icons">
+                <a href="{% url 'ver_carrito' %}" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                {% if user.is_authenticated %}
+                    <span class="user-info">Hola, {{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="auth-button">Cerrar Sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="auth-button">Iniciar Sesión</a>
+                    <a href="{% url 'registro' %}" class="auth-button">Registrarse</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block contenido %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 JM Impresiones</p>
+    </footer>
+</body>
+<script src="{% static 'productos/js/main.js' %}"></script>
+</html>

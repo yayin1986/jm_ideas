@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Contacto{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <h1>Página de Contacto</h1>
+    <p>Si tienes alguna pregunta o consulta, por favor, ponte en contacto con nosotros.</p>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre"><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email"><br><br>
+
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje" name="mensaje"></textarea><br><br>
+
+        <button type="submit">Enviar Mensaje</button>
+    </form>
+</div>
+{% endblock %}

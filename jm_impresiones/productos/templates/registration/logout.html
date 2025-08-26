@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block titulo %}Cerrar Sesión{% endblock %}
+{% block contenido %}
+    <h1>Has cerrado sesión exitosamente</h1>
+    <p><a href="{% url 'login' %}">Volver a iniciar sesión</a></p>
+{% endblock %}

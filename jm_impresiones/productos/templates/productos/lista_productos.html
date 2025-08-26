@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Nuestros Productos{% endblock %}
+
+{% block contenido %}
+
+<div class="sidebar">
+    <h2>Categorías</h2>
+    <ul>
+        <li><a href="{% url 'lista_productos' %}">Todas las categorías</a></li>
+        {% for categoria in categorias %}
+            <li><a href="{% url 'productos_por_categoria' categoria.id %}">{{ categoria.nombre }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="content">
+    <div class="container">
+        {% if categoria_actual %}
+            <h1>Productos de la categoría: {{ categoria_actual.nombre }}</h1>
+        {% else %}
+            <h1>Todos los productos</h1>
+        {% endif %}
+
+        <div class="product-grid">
+            {% for producto in productos %}
+            <div class="product-card">
+                <a href="{% url 'detalle_producto' producto.id %}">
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                    <h3>{{ producto.nombre }}</h3>
+                    <p class="price">Precio: ${{ producto.precio }}</p>
+                </a>
+                <a href="{% url 'agregar_al_carrito' producto.id %}" class="button">Agregar al carrito</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

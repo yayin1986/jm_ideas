@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block titulo %}Tu Carrito{% endblock %}
+{% block contenido %}
+<h1>Tu Carrito de Compras</h1>
+
+{% if items_carrito %}
+    <ul>
+    {% for item_id, nombre, cantidad, subtotal in items_carrito %}
+        <li>
+            {{ nombre }} - Cantidad: {{ cantidad }} - Subtotal: ${{ subtotal|floatformat:2 }}
+            <a href="{% url 'eliminar_del_carrito' item_id %}">Eliminar</a>
+        </li>
+    {% endfor %}
+    </ul>
+    <h2>Total del Carrito: ${{ total|floatformat:2 }}</h2>
+    <a href="{% url 'finalizar_compra' %}">Continuar con la compra</a>
+{% else %}
+    <p>Tu carrito está vacío.</p>
+{% endif %}
+
+<a href="{% url 'lista_productos' %}">Continuar comprando</a>
+{% endblock %}
